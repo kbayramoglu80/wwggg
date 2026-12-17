@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="İş hukuku, SGK, bordro, çalışma süreleri ve İSG mevzuatı için güncel bilgi ve rehberler.">
+    <title>Mevzuat | C Level</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0a2538', dark: '#081d2c', light: '#123854' },
+                        teal: { accent: '#20e3c2', hover: '#19c9ab', soft: 'rgba(32, 227, 194, 0.12)' },
+                        bglight: '#f4f7f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        card: '0 5px 18px rgba(10, 37, 56, .08)',
+                        'card-hover': '0 14px 28px rgba(10, 37, 56, .12)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, sans-serif; color: #0a2538; }
+        h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .legal-hero { background-position: center right; background-size: cover; }
+        .legal-hero-shade { background: linear-gradient(90deg, rgba(5, 24, 40, .98), rgba(9, 37, 57, .9) 42%, rgba(9, 37, 57, .42) 75%, rgba(9, 37, 57, .12)); }
+        .section-mark { border-left: 5px solid #20d8d1; padding-left: 12px; }
+        .footer-cta-bg { background: linear-gradient(110deg, #061826 0%, #092235 55%, #0d324d 100%); }
+        @media (max-width: 760px) {
+            .legal-hero-shade { background: linear-gradient(90deg, rgba(5, 24, 40, .97), rgba(9, 37, 57, .82)); }
+        }
+    </style>
+</head>
+<body class="bg-[#f7f9fb] antialiased">
+    <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
+        <div class="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+            <a href="index.html#anasayfa" class="shrink-0">
+                <img src="image-Photoroom%20(4).png" alt="C Level İK ve Yönetim Danışmanlığı" class="h-auto max-h-[56px] w-[145px] object-contain sm:w-[175px]">
+            </a>
+            <nav aria-label="Ana menü" class="hidden items-center gap-4 text-[12px] font-semibold text-navy xl:flex">
+                <a href="index.html#anasayfa" class="hover:text-[#12b89d]">Ana Sayfa</a>
+                <a href="index.html#hakkimizda" class="hover:text-[#12b89d]">Kurumsal</a>
+                <a href="hizmetler.html" class="hover:text-[#12b89d]">Hizmetlerimiz</a>
+                <a href="hizmetler.html?slug=ik-check-up-test" class="text-center leading-tight hover:text-[#12b89d]">İK<br>Check-Up</a>
+                <a href="hizmetler.html?slug=kurumsal-360-check-up" class="text-center leading-tight hover:text-[#12b89d]">Kurumsal<br>360° Check-Up</a>
+                <a href="index.html#ik-radar" class="hover:text-[#12b89d]">İK Radar</a>
+                <a href="hizmetler.html?slug=dijital-ik-araclari" class="text-center leading-tight hover:text-[#12b89d]">Dijital İK<br>Araçları</a>
+                <a href="index.html#hizmetlerimiz" class="hover:text-[#12b89d]">Kaynaklar</a>
+                <a href="mevzuat.html" aria-current="page" class="relative py-2 font-bold text-[#12b89d]">Mevzuat<span class="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-teal-accent"></span></a>
+                <a href="index.html#footer-cta" class="hover:text-[#12b89d]">İletişim</a>
+            </nav>
+            <div class="flex shrink-0 items-center gap-2">
+                <a href="index.html#footer-cta" class="rounded-full bg-teal-accent px-4 py-2.5 text-[12px] font-bold text-navy hover:bg-teal-hover">Teklif Al</a>
+                <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" aria-expanded="false" class="rounded-lg p-2 text-navy hover:bg-slate-100 xl:hidden">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" aria-label="Mobil menü" class="hidden space-y-2 border-t border-slate-100 bg-white px-6 py-4 shadow-lg xl:hidden">
+            <a href="index.html#anasayfa" class="block py-1 text-sm text-navy">Ana Sayfa</a>
+            <a href="index.html#hakkimizda" class="block py-1 text-sm text-navy">Kurumsal</a>
+            <a href="hizmetler.html" class="block py-1 text-sm text-navy">Hizmetlerimiz</a>
+            <a href="index.html#ik-radar" class="block py-1 text-sm text-navy">İK Radar</a>
+            <a href="index.html#hizmetlerimiz" class="block py-1 text-sm text-navy">Kaynaklar</a>
+            <a href="mevzuat.html" aria-current="page" class="block py-1 text-sm font-bold text-[#12b89d]">Mevzuat</a>
+            <a href="index.html#footer-cta" class="block py-1 text-sm text-navy">İletişim</a>
+        </nav>
+    </header>
+
+    <section id="legal-hero" class="legal-hero relative isolate min-h-[165px] overflow-hidden bg-navy-dark text-white sm:min-h-[185px]">
+        <div class="legal-hero-shade absolute inset-0"></div>
+        <div class="relative mx-auto flex min-h-[165px] max-w-[1400px] items-center px-5 py-5 sm:min-h-[185px] sm:px-8">
+            <div class="max-w-[650px]">
+                <nav class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-200" aria-label="Gezinme yolu">
+                    <a href="index.html#anasayfa" class="hover:text-teal-accent">Ana Sayfa</a><span>›</span><a href="mevzuat.html" class="hover:text-teal-accent">Mevzuat</a><span id="breadcrumb-current"></span>
+                </nav>
+                <h1 id="hero-title" class="font-heading text-[30px] font-extrabold leading-tight sm:text-[38px]"></h1>
+                <p id="hero-description" class="mt-1 max-w-[620px] text-[13px] leading-relaxed text-slate-100 sm:text-[15px]"></p>
+            </div>
+        </div>
+    </section>
+
+    <main class="mx-auto grid max-w-[1400px] grid-cols-1 items-start gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[260px_minmax(0,1fr)_290px] lg:gap-5 lg:px-7 lg:py-5">
+        <aside class="space-y-4">
+            <nav aria-label="Mevzuat kategorileri" class="rounded-2xl border border-slate-100 bg-white p-3 shadow-card">
+                <a href="mevzuat.html" class="flex items-center gap-3 px-3 py-2.5 font-heading text-[19px] font-extrabold text-navy"><span class="text-2xl text-[#388e8e]">▤</span> Mevzuat</a>
+                <a data-legal-link="tum" href="mevzuat.html" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>▣</span> Tüm Mevzuat İçerikleri</a>
+                <a data-legal-link="is-kanunu" href="mevzuat.html?kategori=is-kanunu" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>⚖</span> İş Kanunu</a>
+                <a data-legal-link="sgk" href="mevzuat.html?kategori=sgk" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>♙</span> SGK ve Sosyal Güvenlik</a>
+                <a data-legal-link="ucret-bordro" href="mevzuat.html?kategori=ucret-bordro" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>▦</span> Ücret ve Bordro</a>
+                <a data-legal-link="calisma-izinler" href="mevzuat.html?kategori=calisma-izinler" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>◷</span> Çalışma Süreleri ve İzinler</a>
+                <a data-legal-link="isg" href="mevzuat.html?kategori=isg" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>⬡</span> İSG (İş Sağlığı ve Güvenliği)</a>
+                <a data-legal-link="guncel-degisiklikler" href="mevzuat.html?kategori=guncel-degisiklikler" class="legal-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold"><span>⟳</span> Güncel Mevzuat Değişiklikleri</a>
+            </nav>
+            <section id="aside-promo" class="rounded-2xl border border-slate-100 bg-gradient-to-br from-white to-[#eaf7f8] p-5 shadow-card">
+                <div class="mb-3 text-2xl text-[#399d9e]">♧</div>
+                <h2 id="promo-title" class="font-heading text-[17px] font-extrabold"></h2>
+                <p id="promo-description" class="mt-2 text-[13px] leading-relaxed text-slate-700"></p>
+                <a id="promo-link" href="#documents" class="mt-4 inline-flex rounded-full border border-[#358f91] px-4 py-2 text-[12px] font-bold text-navy hover:bg-[#358f91] hover:text-white"></a>
+            </section>
+        </aside>
+
+        <section class="min-w-0 space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 id="featured-heading" class="section-mark font-heading text-[19px] font-extrabold sm:text-[21px]"></h2>
+            </div>
+            <article id="featured-card" data-cms-ignore class="relative isolate min-h-[205px] overflow-hidden rounded-2xl bg-navy text-white shadow-card sm:min-h-[225px]"></article>
+            <section>
+                <h2 id="topics-heading" class="section-mark mb-3 font-heading text-[18px] font-extrabold sm:text-[20px]"></h2>
+                <div id="topic-grid" class="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6"></div>
+            </section>
+            <section id="recent-items">
+                <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <h2 id="recent-heading" class="section-mark font-heading text-[18px] font-extrabold sm:text-[20px]"></h2>
+                    <span id="results-count" class="text-xs text-slate-500"></span>
+                </div>
+                <div id="recent-grid" data-cms-ignore class="space-y-2"></div>
+                <p id="empty-results" class="hidden rounded-xl border border-slate-100 bg-white p-6 text-center text-sm text-slate-500">Aramanızla eşleşen içerik bulunamadı.</p>
+            </section>
+        </section>
+
+        <aside class="space-y-4">
+            <form id="search-form" role="search" class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-sm">
+                <svg class="h-4 w-4 shrink-0 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+                <input id="article-search" type="search" aria-label="Mevzuat içeriklerinde ara" placeholder="Mevzuat içeriklerinde ara..." class="min-w-0 flex-1 border-0 p-0 text-xs outline-none focus:ring-0">
+            </form>
+            <section class="rounded-2xl border border-slate-100 bg-white p-4 shadow-card">
+                <h2 id="popular-heading" class="section-mark mb-3 font-heading text-[17px] font-extrabold"></h2>
+                <div id="popular-list" data-cms-ignore class="space-y-3"></div>
+                <a id="all-articles-link" href="#recent-items" class="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-[#58b8b2] py-2.5 text-xs font-bold text-navy hover:bg-[#eaf8f7]"></a>
+            </section>
+            <section id="documents" class="rounded-2xl border border-slate-100 bg-white p-4 shadow-card">
+                <h2 id="documents-heading" class="mb-3 font-heading text-[17px] font-extrabold"></h2>
+                <div id="date-filter" class="hidden space-y-2">
+                    <label class="block text-xs font-semibold text-slate-600">Başlangıç tarihi<input id="date-start" type="date" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"></label>
+                    <label class="block text-xs font-semibold text-slate-600">Bitiş tarihi<input id="date-end" type="date" class="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"></label>
+                    <button id="date-filter-button" type="button" class="w-full rounded-lg bg-[#399d9e] px-4 py-2 text-xs font-bold text-white hover:bg-[#287f80]">Filtrele</button>
+                </div>
+                <div id="documents-list" class="space-y-2"></div>
+            </section>
+            <section id="official-sources" class="rounded-2xl border border-slate-100 bg-white p-4 shadow-card">
+                <h2 class="mb-3 font-heading text-[16px] font-extrabold">Resmî Kaynaklara Hızlı Erişim</h2>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-100 p-3 text-center text-xs font-bold hover:border-teal-accent">Resmî Gazete ↗</a>
+                    <a href="https://www.csgb.gov.tr/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-100 p-3 text-center text-xs font-bold hover:border-teal-accent">ÇSGB ↗</a>
+                    <a href="https://www.sgk.gov.tr/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-100 p-3 text-center text-xs font-bold hover:border-teal-accent">SGK ↗</a>
+                    <a href="https://www.iskur.gov.tr/" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-100 p-3 text-center text-xs font-bold hover:border-teal-accent">İŞKUR ↗</a>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <footer id="footer-cta" class="footer-cta-bg border-t border-navy-light/40 py-10 text-white sm:py-12">
+        <div class="mx-auto flex max-w-[1200px] flex-col justify-between gap-6 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div>
+                <h2 class="font-heading text-xl font-extrabold sm:text-2xl">Mevzuat süreçlerinizde uzman desteği alın</h2>
+                <p class="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">Güncel düzenlemelerin işletmenize etkisini birlikte değerlendirelim.</p>
+            </div>
+            <a href="hizmetler.html?slug=mevzuat-takip-uyum" class="rounded-xl bg-teal-accent px-6 py-3 text-center text-sm font-bold text-navy hover:bg-teal-hover">Mevzuat Danışmanlığı →</a>
+        </div>
+    </footer>
+    <script src="mevzuat.js"></script>
+    <script src="cms-client.js"></script>
+</body>
+</html>

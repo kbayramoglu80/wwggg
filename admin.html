@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>İçerik Yönetimi | C Level</title>
+    <style>
+        :root { color-scheme: light; font-family: Inter, Arial, sans-serif; color: #0a2538; background: #f3f6f8; }
+        * { box-sizing: border-box; }
+        body { margin: 0; }
+        button, input, select, textarea { font: inherit; }
+        button { cursor: pointer; }
+        .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 24px; color: white; background: #0a2538; }
+        .topbar h1 { margin: 0; font-size: 19px; }
+        .topbar button, .primary { border: 0; border-radius: 8px; padding: 10px 15px; color: #0a2538; background: #20e3c2; font-weight: 700; }
+        .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 430px); gap: 18px; max-width: 1500px; margin: auto; padding: 18px; }
+        .panel { margin-bottom: 16px; border: 1px solid #e0e7eb; border-radius: 12px; background: white; box-shadow: 0 5px 16px #0a25380d; }
+        .panel h2 { margin: 0; padding: 16px 18px; border-bottom: 1px solid #e8eef1; font-size: 17px; }
+        .panel-body { padding: 16px 18px; }
+        .muted, .status { color: #526371; font-size: 13px; line-height: 1.5; }
+        label { display: block; margin: 12px 0 6px; font-size: 13px; font-weight: 700; }
+        input, select, textarea { width: 100%; padding: 10px; border: 1px solid #cbd6dc; border-radius: 7px; color: #0a2538; background: #fff; }
+        textarea { min-height: 92px; resize: vertical; }
+        .toolbar { display: flex; gap: 8px; margin-bottom: 10px; }
+        .toolbar select { flex: 1; }
+        .toolbar button, .secondary, .danger { border: 1px solid #cbd6dc; border-radius: 7px; padding: 9px 12px; background: white; font-weight: 700; }
+        .danger { border-color: #efc1c1; color: #9e2525; }
+        .preview { width: 100%; height: calc(100vh - 180px); min-height: 560px; border: 1px solid #d5dfe4; border-radius: 8px; background: white; }
+        .text-editor { margin-top: 12px; padding-top: 12px; border-top: 1px solid #e8eef1; }
+        .article { margin: 14px 0; padding: 14px; border: 1px solid #dfe7eb; border-radius: 9px; background: #fbfcfd; }
+        .article-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .article-head h3 { margin: 0; font-size: 14px; }
+        .article-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; }
+        .article-fields .wide { grid-column: 1 / -1; }
+        .block { margin-top: 10px; padding: 10px; border-radius: 7px; background: #eef3f5; }
+        .block-head { display: flex; gap: 8px; }
+        .block-head select { width: 130px; }
+        .block-head button { margin-left: auto; }
+        .article-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+        .login-wrap { max-width: 420px; margin: 10vh auto; padding: 20px; }
+        .hidden { display: none !important; }
+        @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .preview { height: 65vh; min-height: 400px; } }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <h1>C Level · İçerik Yönetimi</h1>
+        <button id="logout" class="hidden" type="button">Oturumu Kapat</button>
+    </header>
+    <main id="login-view" class="login-wrap">
+        <section class="panel">
+            <h2>Yönetici Girişi</h2>
+            <form id="login-form" class="panel-body">
+                <label for="password">Yönetici parolası</label>
+                <input id="password" type="password" autocomplete="current-password" required>
+                <p id="login-status" class="status" role="status"></p>
+                <button class="primary" type="submit">Giriş Yap</button>
+            </form>
+        </section>
+    </main>
+    <main id="editor-view" class="layout hidden">
+        <section>
+            <section class="panel">
+                <h2>Sayfa metinleri</h2>
+                <div class="panel-body">
+                    <p class="muted">Önizlemede düzenlemek istediğiniz metne tıklayın, sağdaki alandan değiştirip kaydedin. Radar yazıları aşağıdaki blok editöründen yönetilir.</p>
+                    <div class="toolbar">
+                        <select id="page-picker" aria-label="Düzenlenecek sayfa">
+                            <option value="/index.html#anasayfa">Ana Sayfa</option>
+                            <option value="/index.html#hakkimizda">Hakkımızda</option>
+                            <option value="/index.html#neden-biz">Neden Biz</option>
+                            <option value="/index.html#ik-radar">Ana sayfa · İK Radar</option>
+                            <option value="/calisma-modelimiz.html">Çalışma Modelimiz</option>
+                            <option value="/hizmetler.html?slug=ik-danismanligi">Hizmetler · İK Danışmanlığı</option>
+                            <option value="/hizmetler.html?slug=yonetim-danismanligi">Hizmetler · Yönetim Danışmanlığı</option>
+                            <option value="/hizmetler.html?slug=dijital-destek">Hizmetler · Dijital Destek</option>
+                            <option value="/ik-radar.html?kategori=risk">İK Radar · Risk ve Hata Serisi</option>
+                            <option value="/ik-radar.html?kategori=gundem">İK Radar · Güncel İK Gündemi</option>
+                            <option value="/ik-radar.html?kategori=rehber">İK Radar · İK Rehberi</option>
+                            <option value="/ik-radar.html?kategori=icgoruler">İK Radar · C Level İçgörüleri</option>
+                            <option value="/mevzuat.html">Mevzuat · Tüm İçerikler</option>
+                            <option value="/mevzuat.html?kategori=is-kanunu">Mevzuat · İş Kanunu</option>
+                            <option value="/mevzuat.html?kategori=sgk">Mevzuat · SGK ve Sosyal Güvenlik</option>
+                            <option value="/mevzuat.html?kategori=ucret-bordro">Mevzuat · Ücret ve Bordro</option>
+                            <option value="/mevzuat.html?kategori=calisma-izinler">Mevzuat · Çalışma Süreleri ve İzinler</option>
+                            <option value="/mevzuat.html?kategori=isg">Mevzuat · İSG</option>
+                            <option value="/mevzuat.html?kategori=guncel-degisiklikler">Mevzuat · Güncel Değişiklikler</option>
+                        </select>
+                        <button id="open-page" type="button">Sayfayı Aç</button>
+                    </div>
+                    <label for="custom-url">Başka bir sayfa/alt sayfa (isteğe bağlı)</label>
+                    <input id="custom-url" type="text" placeholder="/hizmetler.html?slug=ik-check-up-test">
+                    <button id="toggle-edit-mode" class="secondary" type="button" aria-pressed="true">Metin düzenleme: Açık</button>
+                    <iframe id="preview" class="preview" title="Sayfa önizleme"></iframe>
+                    <div class="text-editor">
+                        <label for="text-value">Seçili metin</label>
+                        <textarea id="text-value" placeholder="Düzenlemek için önizlemede bir metne tıklayın." disabled></textarea>
+                        <div class="article-actions">
+                            <button id="save-text" class="primary" type="button" disabled>Metni Kaydet</button>
+                            <button id="reset-text" class="secondary" type="button" disabled>Varsayılana Döndür</button>
+                        </div>
+                        <p id="text-status" class="status" role="status"></p>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <section>
+            <section class="panel">
+                <h2>İK Radar yazı blokları</h2>
+                <div class="panel-body">
+                    <p class="muted">Yazıları kategoriye göre düzenleyebilir, blok ekleyebilir veya silebilirsiniz. En fazla bir yazıyı öne çıkan olarak işaretleyin.</p>
+                    <button id="add-article" class="secondary" type="button">+ Yeni yazı ekle</button>
+                    <div id="article-list"></div>
+                    <div class="article-actions">
+                        <button id="save-articles" class="primary" type="button">Radar yazılarını kaydet</button>
+                    </div>
+                    <p id="article-status" class="status" role="status"></p>
+                </div>
+            </section>
+            <section class="panel">
+                <h2>Mevzuat yazıları</h2>
+                <div class="panel-body">
+                    <p class="muted">Öne çıkan, güncel ve popüler mevzuat yazılarını kategoriye göre ekleyip düzenleyebilir veya silebilirsiniz.</p>
+                    <label for="mevzuat-category-picker">Mevzuat kategorisi</label>
+                    <select id="mevzuat-category-picker">
+                        <option value="tum">Tüm Mevzuat</option>
+                        <option value="is-kanunu">İş Kanunu</option>
+                        <option value="sgk">SGK ve Sosyal Güvenlik</option>
+                        <option value="ucret-bordro">Ücret ve Bordro</option>
+                        <option value="calisma-izinler">Çalışma Süreleri ve İzinler</option>
+                        <option value="isg">İSG</option>
+                        <option value="guncel-degisiklikler">Güncel Mevzuat Değişiklikleri</option>
+                    </select>
+                    <button id="add-mevzuat-article" class="secondary" type="button">+ Yeni mevzuat yazısı ekle</button>
+                    <div id="mevzuat-article-list"></div>
+                    <div class="article-actions">
+                        <button id="save-mevzuat-articles" class="primary" type="button">Mevzuat yazılarını kaydet</button>
+                    </div>
+                    <p id="mevzuat-article-status" class="status" role="status"></p>
+                </div>
+            </section>
+        </section>
+    </main>
+    <script src="/admin.js"></script>
+</body>
+</html>

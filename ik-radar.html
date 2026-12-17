@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="C Level İK Radar: insan kaynakları gündemi, rehberler, risk analizleri ve uzman içgörüleri.">
+    <title>İK Radar | C Level</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0a2538', dark: '#081d2c', light: '#123854' },
+                        teal: { accent: '#20d8d1', hover: '#19c9ab', soft: 'rgba(32, 227, 194, 0.12)' },
+                        bglight: '#f4f7f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        card: '0 5px 18px rgba(10, 37, 56, .08)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: Inter, sans-serif; color: #0a2538; }
+        h1, h2, h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hero-shade { background: linear-gradient(90deg, rgba(5, 24, 40, .98), rgba(9, 37, 57, .88) 58%, rgba(9, 37, 57, .22)); }
+        .article-image { background-position: center; background-size: cover; }
+        .section-mark { border-left: 5px solid #20d8d1; padding-left: 12px; }
+        .footer-cta-bg {
+            background: linear-gradient(110deg, #061826 0%, #092235 55%, #0d324d 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-cta-bg::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(135deg, rgba(32, 227, 194, .06), rgba(255, 255, 255, .02));
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+        @media (max-width: 760px) { .hero-shade { background: linear-gradient(90deg, rgba(5,24,40,.96), rgba(9,37,57,.76)); } }
+    </style>
+</head>
+<body class="bg-[#f7f9fb] antialiased">
+    <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
+        <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+            <a href="index.html#anasayfa" class="flex shrink-0 items-center">
+                <img src="image-Photoroom%20(4).png" alt="C Level İK ve Yönetim Danışmanlığı" class="h-auto max-h-[58px] w-[150px] object-contain sm:w-[190px]">
+            </a>
+            <nav aria-label="Ana menü" class="hidden items-center space-x-5 text-[12.5px] font-semibold text-navy xl:flex">
+                <a href="index.html#anasayfa" class="py-2 transition-colors hover:text-[#12b89d]">Ana Sayfa</a>
+                <div class="group relative py-2">
+                    <a href="index.html#hakkimizda" class="flex items-center gap-1 py-2 transition-colors hover:text-[#12b89d]">Kurumsal
+                        <svg class="h-3 w-3 text-slate-500 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="invisible absolute left-0 top-full z-50 w-56 rounded-xl border border-slate-100 bg-white py-2 opacity-0 shadow-card transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <a href="index.html#hakkimizda" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Hakkımızda</a>
+                        <a href="index.html#neden-biz" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Neden Biz (Neden C Level?)</a>
+                        <a href="calisma-modelimiz.html" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Çalışma Modelimiz</a>
+                    </div>
+                </div>
+                <div class="group relative py-2">
+                    <a href="hizmetler.html" class="flex items-center gap-1 py-2 transition-colors hover:text-[#12b89d]">Hizmetlerimiz
+                        <svg class="h-3 w-3 text-slate-500 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="invisible absolute left-0 top-full z-50 w-60 rounded-xl border border-slate-100 bg-white py-2 opacity-0 shadow-card transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <a href="hizmetler.html?slug=ik-danismanligi" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">İK Danışmanlık Hizmetleri</a>
+                        <a href="hizmetler.html?slug=yonetim-danismanligi" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Yönetim Danışmanlığı Hizmetleri</a>
+                        <a href="hizmetler.html?slug=dijital-destek" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Dijital Destek Hizmetleri</a>
+                    </div>
+                </div>
+                <a href="hizmetler.html?slug=ik-check-up-test" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">İK<br>Check-Up</a>
+                <a href="hizmetler.html?slug=kurumsal-360-check-up" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">Kurumsal<br>360° Check-Up</a>
+                <a href="index.html#ik-radar" aria-current="page" class="relative py-2 font-bold text-[#12b89d]">İK Radar<span class="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-teal-accent"></span></a>
+                <a href="hizmetler.html?slug=dijital-ik-araclari" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">Dijital<br>İK Araçları</a>
+                <a href="index.html#hizmetlerimiz" class="transition-colors hover:text-[#12b89d]">Dokümanlar</a>
+                <a href="mevzuat.html" class="transition-colors hover:text-[#12b89d]">Mevzuat</a>
+                <a href="index.html#footer-cta" class="transition-colors hover:text-[#12b89d]">İletişim</a>
+            </nav>
+            <div class="flex shrink-0 items-center gap-3">
+                <a href="index.html#footer-cta" class="inline-flex items-center gap-2 rounded-full bg-teal-accent px-4 py-2.5 text-[13px] font-bold text-navy shadow-btn-teal transition-all hover:-translate-y-0.5 hover:bg-teal-hover">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/></svg>
+                    Teklif Al
+                </a>
+                <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" aria-expanded="false" class="rounded-lg p-2 text-navy transition-colors hover:bg-slate-100 xl:hidden">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+        </div>
+        <nav id="mobile-menu" aria-label="Mobil menü" class="hidden space-y-2.5 border-t border-slate-100 bg-white px-6 py-4 shadow-lg xl:hidden">
+            <a href="index.html#anasayfa" class="block py-1.5 text-sm font-medium text-navy">Ana Sayfa</a>
+            <div class="space-y-1 py-1">
+                <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">Kurumsal</span>
+                <a href="index.html#hakkimizda" class="block border-l-2 border-slate-200 py-1.5 pl-3 text-sm text-navy">Hakkımızda</a>
+                <a href="index.html#neden-biz" class="block border-l-2 border-slate-200 py-1.5 pl-3 text-sm text-navy">Neden Biz (Neden C Level?)</a>
+                <a href="calisma-modelimiz.html" class="block border-l-2 border-slate-200 py-1.5 pl-3 text-sm text-navy">Çalışma Modelimiz</a>
+            </div>
+            <a href="hizmetler.html" class="block py-1.5 text-sm font-medium text-navy">Hizmetlerimiz</a>
+            <div class="space-y-1 py-1 pl-3">
+                <a href="hizmetler.html?slug=ik-danismanligi" class="block py-1.5 text-sm text-navy">İK Danışmanlığı</a>
+                <a href="hizmetler.html?slug=yonetim-danismanligi" class="block py-1.5 text-sm text-navy">Yönetim Danışmanlığı</a>
+                <a href="hizmetler.html?slug=dijital-destek" class="block py-1.5 text-sm text-navy">Dijital Destek</a>
+            </div>
+            <a href="hizmetler.html?slug=ik-check-up-test" class="block py-1.5 text-sm text-navy">İK Check-Up</a>
+            <a href="hizmetler.html?slug=kurumsal-360-check-up" class="block py-1.5 text-sm text-navy">Kurumsal 360° Check-Up</a>
+            <a href="index.html#ik-radar" aria-current="page" class="block py-1.5 text-sm font-bold text-[#12b89d]">İK Radar</a>
+            <a href="hizmetler.html?slug=dijital-ik-araclari" class="block py-1.5 text-sm text-navy">Dijital İK Araçları</a>
+            <a href="index.html#hizmetlerimiz" class="block py-1.5 text-sm text-navy">Dokümanlar</a>
+            <a href="mevzuat.html" class="block py-1.5 text-sm text-navy">Mevzuat</a>
+            <a href="index.html#footer-cta" class="block py-1.5 text-sm text-navy">İletişim</a>
+        </nav>
+    </header>
+
+    <section id="category-hero" class="relative isolate min-h-[150px] overflow-hidden bg-navy-dark text-white sm:min-h-[165px]">
+        <img id="hero-image" class="absolute inset-0 h-full w-full object-cover object-center" alt="" aria-hidden="true">
+        <div class="hero-shade absolute inset-0"></div>
+        <div class="relative mx-auto flex min-h-[150px] max-w-[1400px] items-center px-5 py-5 sm:min-h-[165px] sm:px-8">
+            <div class="flex items-center gap-4 sm:gap-6">
+                <div id="hero-icon" class="shrink-0 text-[#56e4e8]"></div>
+                <div>
+                    <nav class="mb-2 flex items-center gap-2 text-xs font-medium text-slate-200" aria-label="Gezinme yolu">
+                        <a href="index.html" class="hover:text-teal-accent">Ana Sayfa</a><span>›</span><a href="index.html#ik-radar" class="hover:text-teal-accent">İK Radar</a><span>›</span><span id="breadcrumb-current" class="text-white"></span>
+                    </nav>
+                    <h1 id="hero-title" class="font-heading text-[30px] font-extrabold leading-tight sm:text-[40px]"></h1>
+                    <p id="hero-description" class="mt-1 max-w-[650px] text-[13px] leading-relaxed text-slate-100 sm:text-[15px]"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="mx-auto grid max-w-[1400px] grid-cols-1 gap-4 px-4 py-4 sm:px-6 lg:grid-cols-[275px_minmax(0,1fr)] lg:gap-5 lg:px-7 lg:py-5">
+        <aside class="space-y-4">
+            <nav aria-label="İK Radar kategorileri" class="rounded-2xl border border-slate-100 bg-white p-3 shadow-card">
+                <a href="index.html#ik-radar" class="flex items-center gap-3 px-3 py-2.5 font-heading text-[19px] font-extrabold text-navy"><span class="text-2xl text-[#388e8e]">◎</span> İK Radar</a>
+                <a data-category-link="risk" href="ik-radar.html?kategori=risk" class="category-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-bold"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.3 8.3 8 11 4.7-2.7 8-6 8-11V5l-8-3Z"/><path d="M12 8v5M12 16v.1"/></svg> Risk ve Hata Serisi</a>
+                <a data-category-link="gundem" href="ik-radar.html?kategori=gundem" class="category-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-bold"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.1M12 13h.1M16 13h.1M8 17h.1M12 17h.1"/></svg> Güncel İK Gündemi</a>
+                <a data-category-link="rehber" href="ik-radar.html?kategori=rehber" class="category-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-bold"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5.5A3.5 3.5 0 0 1 6.5 2H11v18H6.5A3.5 3.5 0 0 0 3 23V5.5ZM21 5.5A3.5 3.5 0 0 0 17.5 2H13v18h4.5a3.5 3.5 0 0 1 3.5 3V5.5Z"/></svg> İK Rehberi</a>
+                <a data-category-link="icgoruler" href="ik-radar.html?kategori=icgoruler" class="category-link flex items-center gap-3 rounded-xl px-3 py-2.5 text-[14px] font-bold"><svg class="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 20V11M8 20v-5M13 20V8M18 20V4M2 20h20M3 12l5-4 5 2 7-7M16 3h4v4"/></svg> C Level İçgörüleri</a>
+            </nav>
+            <section id="aside-resource" class="rounded-2xl border border-slate-100 bg-gradient-to-br from-white to-[#eaf7f8] p-5 shadow-card">
+                <h2 id="resource-title" class="font-heading text-[17px] font-extrabold"></h2>
+                <p id="resource-description" class="mt-2 text-[13px] leading-relaxed text-slate-700"></p>
+                <a id="resource-link" href="index.html#hizmetlerimiz" class="mt-4 inline-flex rounded-full border border-[#358f91] px-4 py-2 text-[13px] font-bold text-navy hover:bg-[#358f91] hover:text-white">Kaynaklara Git&nbsp; →</a>
+            </section>
+        </aside>
+        <div id="category-content" class="min-w-0"></div>
+    </main>
+    <footer id="footer-cta" class="footer-cta-bg border-t border-navy-light/40 py-11 sm:py-14">
+        <div class="relative z-10 mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div class="flex items-stretch gap-4 sm:gap-5">
+                <span class="w-1.5 shrink-0 rounded-full bg-teal-accent"></span>
+                <div>
+                    <h2 class="font-heading text-[22px] font-extrabold leading-tight tracking-tight text-white sm:text-[26px]">İşletmenizin Geleceğini Birlikte Şekillendirelim</h2>
+                    <p class="mt-2 text-[14px] leading-relaxed text-slate-300 sm:text-[15px]">İhtiyaçlarınızı birlikte değerlendirelim, size özel çözüm ve teklifimizi sunalım.</p>
+                </div>
+            </div>
+            <div class="flex w-full min-w-[270px] flex-col gap-3 sm:w-auto">
+                <a href="index.html#footer-cta" class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/60 bg-white/5 px-6 py-3 text-[13.5px] font-semibold text-white transition-all hover:bg-white/15">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+                    Ücretsiz Ön Görüşme Talep Et
+                </a>
+                <a href="index.html#footer-cta" class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-teal-accent px-6 py-3 text-[14px] font-bold text-navy shadow-btn-teal transition-all hover:-translate-y-0.5 hover:bg-teal-hover">
+                    Danışmanlık Teklifi Al <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <script src="ik-radar.js"></script>
+    <script src="cms-client.js"></script>
+</body>
+</html>

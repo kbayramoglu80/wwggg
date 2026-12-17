@@ -1,0 +1,192 @@
+[
+  {
+    "categoryKey": "risk",
+    "featured": true,
+    "homeFeatured": true,
+    "title": "İşe Alım Sürecinde Yapılan 5 Kritik Hata ve Çözüm Önerileri",
+    "category": "Öne Çıkan Yazı",
+    "date": "15 Kasım 2026",
+    "read": "8 dk okuma",
+    "photo": "photo-1551836022-d5d88e9218df",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İşe alım sürecinde doğru adımlar, yetkin adaylara ulaşmayı ve yanlış işe alım riskini azaltmayı sağlar."}]
+  },
+  {
+    "categoryKey": "risk",
+    "featured": false,
+    "title": "Yıllık İzin Uygulamalarında En Sık Yapılan Hatalar",
+    "category": "İzin ve Çalışma Süreleri",
+    "date": "12 Kasım 2026",
+    "read": "6 dk okuma",
+    "photo": "photo-1506784983877-45594efa4cbe",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Yıllık izin kayıtlarının düzenli tutulması, çalışan ve işveren açısından süreçlerin şeffaf yürütülmesine yardımcı olur."}]
+  },
+  {
+    "categoryKey": "risk",
+    "featured": false,
+    "title": "Bordro Süreçlerinde Karşılaşılan 7 Risk",
+    "category": "Ücret ve Bordro",
+    "date": "10 Kasım 2026",
+    "read": "7 dk okuma",
+    "photo": "photo-1554224155-6726b3ff858f",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Bordro süreçlerinde kontrol adımları ve güncel kayıtlar hatalı ödeme riskini azaltır."}]
+  },
+  {
+    "categoryKey": "risk",
+    "featured": false,
+    "title": "İSG Uygulamalarında Gözden Kaçan Kritik Noktalar",
+    "category": "İSG",
+    "date": "7 Kasım 2026",
+    "read": "6 dk okuma",
+    "photo": "photo-1504307651254-35680f356dfd",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İş sağlığı ve güvenliği uygulamalarının düzenli gözden geçirilmesi, iş yerindeki risklerin erken fark edilmesini sağlar."}]
+  },
+  {
+    "categoryKey": "risk",
+    "featured": false,
+    "title": "İşten Ayrılış Süreçlerinde Yapılan Hatalar ve Sonuçları",
+    "category": "İşten Ayrılış",
+    "date": "5 Kasım 2026",
+    "read": "5 dk okuma",
+    "photo": "photo-1450101499163-c8848c66ca85",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İşten ayrılış adımlarının kontrol listesiyle yürütülmesi, belge ve bildirim eksiklerini önlemeye yardımcı olur."}]
+  },
+  {
+    "categoryKey": "gundem",
+    "featured": true,
+    "homeFeatured": true,
+    "title": "2026’da İK Teknolojilerinde Öne Çıkan 5 Trend",
+    "category": "Güncel Gelişme",
+    "date": "16 Kasım 2026",
+    "read": "7 dk okuma",
+    "photo": "photo-1552664730-d307ca884978",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İK teknolojilerindeki gelişmeler, çalışan deneyimini ve insan kaynakları operasyonlarını dönüştürüyor."}]
+  },
+  {
+    "categoryKey": "gundem",
+    "featured": false,
+    "title": "Çalışan Bağlılığını Artıran Yeni Nesil Uygulamalar",
+    "category": "Çalışan Deneyimi",
+    "date": "14 Kasım 2026",
+    "read": "6 dk okuma",
+    "photo": "photo-1521737711867-e3b97375f902",
+    "views": "1,2B",
+    "blocks": [{"type":"paragraph","content":"Çalışan geri bildirimlerini düzenli dinlemek ve gelişim fırsatları sunmak bağlılığı destekler."}]
+  },
+  {
+    "categoryKey": "gundem",
+    "featured": false,
+    "title": "2026 Ücret Trendleri: Şirketler Nasıl Hazırlanmalı?",
+    "category": "Ücret ve Yan Haklar",
+    "date": "12 Kasım 2026",
+    "read": "7 dk okuma",
+    "photo": "photo-1554224155-6726b3ff858f",
+    "views": "985",
+    "blocks": [{"type":"paragraph","content":"Ücret politikalarının piyasa verileri ve kurumun hedefleriyle birlikte değerlendirilmesi gerekir."}]
+  },
+  {
+    "categoryKey": "gundem",
+    "featured": false,
+    "title": "İK’da Yapay Zeka Kullanımı: Fırsatlar ve Dikkat Edilmesi Gerekenler",
+    "category": "İK Teknolojileri",
+    "date": "10 Kasım 2026",
+    "read": "8 dk okuma",
+    "photo": "photo-1677442136019-21780ecad995",
+    "views": "1,5B",
+    "blocks": [{"type":"paragraph","content":"Yapay zeka araçları İK süreçlerini destekleyebilir; kullanımları şeffaflık, veri güvenliği ve insan denetimiyle planlanmalıdır."}]
+  },
+  {
+    "categoryKey": "rehber",
+    "featured": true,
+    "homeFeatured": true,
+    "title": "Performans Yönetimi Rehberi",
+    "category": "Öne Çıkan Rehber",
+    "date": "15 Kasım 2026",
+    "read": "10 dk okuma",
+    "photo": "photo-1454165804606-c3d57bc86b40",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Performans yönetimi hedef belirleme, düzenli geri bildirim ve gelişim adımlarının birlikte yürütülmesini kapsar."}]
+  },
+  {
+    "categoryKey": "rehber",
+    "featured": false,
+    "title": "İşe Alım Süreci Adım Adım Nasıl Yönetilir?",
+    "category": "İşe Alım",
+    "date": "14 Kasım 2026",
+    "read": "8 dk okuma",
+    "photo": "photo-1521737711867-e3b97375f902",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İşe alım planı, rol tanımından aday değerlendirmesine kadar tutarlı ve ölçülebilir adımlarla oluşturulur."}]
+  },
+  {
+    "categoryKey": "rehber",
+    "featured": false,
+    "title": "Yıllık İzin Uygulamaları: Mevzuat ve Pratik Örnekler",
+    "category": "İzin ve Puantaj",
+    "date": "12 Kasım 2026",
+    "read": "6 dk okuma",
+    "photo": "photo-1506784983877-45594efa4cbe",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İzin planlarının güncel kayıtlarla izlenmesi, ekip işleyişini ve çalışan bilgilendirmesini kolaylaştırır."}]
+  },
+  {
+    "categoryKey": "rehber",
+    "featured": false,
+    "title": "Bordro Sürecinde Dikkat Edilmesi Gerekenler",
+    "category": "Ücret ve Bordro",
+    "date": "10 Kasım 2026",
+    "read": "7 dk okuma",
+    "photo": "photo-1554224155-6726b3ff858f",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Bordro kontrollerini standartlaştırmak, hesaplama ve bildirim adımlarındaki hataları azaltır."}]
+  },
+  {
+    "categoryKey": "icgoruler",
+    "featured": true,
+    "title": "2027’de Şirketleri Bekleyen 5 Kritik Dönüşüm",
+    "category": "Strateji & Yönetim",
+    "date": "15 Kasım 2026",
+    "read": "8 dk okuma",
+    "photo": "photo-1528819622765-d6bcf132f793",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İş dünyasındaki dönüşümler, kurumların strateji, yetenek ve teknoloji yatırımlarını birlikte ele almasını gerektiriyor."}]
+  },
+  {
+    "categoryKey": "icgoruler",
+    "featured": false,
+    "title": "İK’da 2027 Trendleri: Öne Çıkan 7 Başlık",
+    "category": "Trendler",
+    "date": "14 Kasım 2026",
+    "read": "6 dk okuma",
+    "photo": "photo-1551288049-bebda4e38f71",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Veri kullanımı, yetenek yönetimi ve yeni çalışma biçimleri İK gündemini şekillendiren başlıklar arasında."}]
+  },
+  {
+    "categoryKey": "icgoruler",
+    "featured": false,
+    "title": "Liderlikte Yeni Dönem: Yetkinlik, Esneklik, Etki",
+    "category": "Liderlik",
+    "date": "11 Kasım 2026",
+    "read": "5 dk okuma",
+    "photo": "photo-1521737711867-e3b97375f902",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"Etkili liderlik; açık iletişim, uyum sağlama ve ekiplerin gelişimini destekleyen davranışlarla güçlenir."}]
+  },
+  {
+    "categoryKey": "icgoruler",
+    "featured": false,
+    "title": "Sürdürülebilir Büyümede İK’nın Stratejik Rolü",
+    "category": "Sürdürülebilirlik",
+    "date": "7 Kasım 2026",
+    "read": "7 dk okuma",
+    "photo": "photo-1470071459604-3b5ec3a7fe05",
+    "views": "",
+    "blocks": [{"type":"paragraph","content":"İK stratejisi, kurumun sürdürülebilir büyüme hedefleri ve çalışan kapasitesi arasında bağ kurar."}]
+  }
+]

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="C Level çalışma modelini ve danışmanlık sürecimizin adımlarını keşfedin.">
+    <title>Çalışma Modelimiz | C Level</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: { DEFAULT: '#0a2538', dark: '#081d2c', light: '#123854' },
+                        teal: { accent: '#20e3c2', hover: '#19c9ab', soft: 'rgba(32, 227, 194, 0.12)' },
+                        bglight: '#f4f7f9',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        card: '0 10px 30px -5px rgba(10, 37, 56, 0.07), 0 4px 12px -2px rgba(10, 37, 56, 0.04)',
+                        'btn-teal': '0 4px 15px rgba(32, 227, 194, 0.35)',
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        html { scroll-behavior: smooth; font-family: 'Inter', sans-serif; color: #0a2538; }
+        h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .hero-shade {
+            background: linear-gradient(90deg, #061826 0%, rgba(9, 34, 53, .97) 38%, rgba(9, 34, 53, .76) 62%, rgba(9, 34, 53, .22) 100%);
+        }
+        .footer-cta-bg {
+            background: linear-gradient(110deg, #061826 0%, #092235 55%, #0d324d 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .footer-cta-bg::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(135deg, rgba(32, 227, 194, .06), rgba(255, 255, 255, .02));
+            transform: rotate(-18deg);
+            pointer-events: none;
+        }
+        .title-underline {
+            width: 64px;
+            height: 4px;
+            background: #20e3c2;
+            border-radius: 9999px;
+            margin: 10px auto 0;
+        }
+        @media (max-width: 1024px) {
+            .hero-shade {
+                background: linear-gradient(90deg, rgba(6, 24, 38, .97), rgba(9, 34, 53, .88) 72%, rgba(9, 34, 53, .66));
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-navy antialiased selection:bg-teal-accent selection:text-navy">
+    <header class="sticky top-0 z-50 border-b border-slate-100 bg-white/95 shadow-sm backdrop-blur-md">
+        <div class="mx-auto flex h-[76px] max-w-[1280px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+            <a href="index.html" class="flex shrink-0 items-center">
+                <img src="image-Photoroom%20(4).png" alt="C Level İK ve Yönetim Danışmanlığı" class="h-auto max-h-[58px] w-[150px] object-contain sm:w-[190px]">
+            </a>
+
+            <nav aria-label="Ana menü" class="hidden items-center space-x-5 text-[12.5px] font-semibold text-navy xl:flex">
+                <a href="index.html" class="py-2 transition-colors hover:text-[#12b89d]">Ana Sayfa</a>
+                <div class="group relative py-2">
+                    <a href="index.html#hakkimizda" aria-current="page" class="relative flex items-center gap-1 py-2 font-bold text-[#12b89d]">
+                        Kurumsal
+                        <svg class="h-3 w-3 text-[#12b89d] transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                        <span class="absolute bottom-0 left-0 right-0 h-[2.5px] rounded-full bg-teal-accent"></span>
+                    </a>
+                    <div class="invisible absolute left-0 top-full z-50 w-56 rounded-xl border border-slate-100 bg-white py-2 opacity-0 shadow-card transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <a href="index.html#hakkimizda" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Hakkımızda</a>
+                        <a href="index.html#neden-biz" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Neden Biz (Neden C Level?)</a>
+                        <a href="calisma-modelimiz.html" aria-current="page" class="block bg-bglight px-4 py-2 text-xs font-bold text-[#12b89d]">Çalışma Modelimiz</a>
+                    </div>
+                </div>
+                <div class="group relative py-2">
+                    <a href="hizmetler.html" class="flex items-center gap-1 py-2 transition-colors hover:text-[#12b89d]">Hizmetlerimiz
+                        <svg class="h-3 w-3 text-slate-500 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="invisible absolute left-0 top-full z-50 w-60 rounded-xl border border-slate-100 bg-white py-2 opacity-0 shadow-card transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                        <a href="hizmetler.html?slug=ik-danismanligi" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">İK Danışmanlık Hizmetleri</a>
+                        <a href="hizmetler.html?slug=yonetim-danismanligi" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Yönetim Danışmanlığı Hizmetleri</a>
+                        <a href="hizmetler.html?slug=dijital-destek" class="block px-4 py-2 text-xs font-medium text-navy hover:bg-bglight hover:text-[#12b89d]">Dijital Destek Hizmetleri</a>
+                    </div>
+                </div>
+                <a href="hizmetler.html?slug=ik-check-up-test" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">İK<br>Check-Up</a>
+                <a href="hizmetler.html?slug=kurumsal-360-check-up" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">Kurumsal<br>360° Check-Up</a>
+                <a href="index.html#ik-radar" class="transition-colors hover:text-[#12b89d]">İK Radar</a>
+                <a href="hizmetler.html?slug=dijital-ik-araclari" class="text-center leading-[1.2] transition-colors hover:text-[#12b89d]">Dijital<br>İK Araçları</a>
+                <a href="index.html#hizmetlerimiz" class="transition-colors hover:text-[#12b89d]">Dokümanlar</a>
+                <a href="mevzuat.html" class="transition-colors hover:text-[#12b89d]">Mevzuat</a>
+                <a href="index.html#footer-cta" class="transition-colors hover:text-[#12b89d]">İletişim</a>
+            </nav>
+
+            <div class="flex shrink-0 items-center gap-3">
+                <button type="button" onclick="openModal('Danışmanlık Teklifi Al')" class="inline-flex items-center gap-2 rounded-full bg-teal-accent px-4 py-2.5 text-[13px] font-bold text-navy shadow-btn-teal transition-all hover:-translate-y-0.5 hover:bg-teal-hover">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+                    </svg>
+                    <span>Teklif Al</span>
+                </button>
+                <button id="mobile-menu-btn" type="button" aria-label="Menüyü Aç" aria-expanded="false" class="rounded-lg p-2 text-navy transition-colors hover:bg-slate-100 xl:hidden">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" aria-label="Mobil menü" class="hidden space-y-2.5 border-t border-slate-100 bg-white px-6 py-4 shadow-lg xl:hidden">
+            <a href="index.html" class="block py-1.5 text-sm font-medium text-navy">Ana Sayfa</a>
+            <div class="space-y-1 py-1">
+                <span class="mb-1 block text-xs font-bold uppercase tracking-wider text-slate-400">Kurumsal</span>
+                <a href="index.html#hakkimizda" class="block border-l-2 border-slate-200 py-1.5 pl-3 text-sm font-medium text-navy">Hakkımızda</a>
+                <a href="index.html#neden-biz" class="block border-l-2 border-slate-200 py-1.5 pl-3 text-sm font-medium text-navy">Neden Biz (Neden C Level?)</a>
+                <a href="calisma-modelimiz.html" aria-current="page" class="block border-l-2 border-teal-accent py-1.5 pl-3 text-sm font-bold text-[#12b89d]">Çalışma Modelimiz</a>
+            </div>
+            <a href="hizmetler.html" class="block py-1.5 text-sm font-medium text-navy">Hizmetlerimiz</a>
+            <div class="space-y-1 py-1 pl-3">
+                <a href="hizmetler.html?slug=ik-danismanligi" class="block py-1.5 text-sm text-navy">İK Danışmanlığı</a>
+                <a href="hizmetler.html?slug=yonetim-danismanligi" class="block py-1.5 text-sm text-navy">Yönetim Danışmanlığı</a>
+                <a href="hizmetler.html?slug=dijital-destek" class="block py-1.5 text-sm text-navy">Dijital Destek</a>
+            </div>
+            <a href="hizmetler.html?slug=ik-check-up-test" class="block py-1.5 text-sm font-medium text-navy">İK Check-Up</a>
+            <a href="hizmetler.html?slug=kurumsal-360-check-up" class="block py-1.5 text-sm font-medium text-navy">Kurumsal 360° Check-Up</a>
+            <a href="index.html#ik-radar" class="block py-1.5 text-sm font-medium text-navy">İK Radar</a>
+            <a href="hizmetler.html?slug=dijital-ik-araclari" class="block py-1.5 text-sm font-medium text-navy">Dijital İK Araçları</a>
+            <a href="index.html#hizmetlerimiz" class="block py-1.5 text-sm font-medium text-navy">Dokümanlar</a>
+            <a href="mevzuat.html" class="block py-1.5 text-sm font-medium text-navy">Mevzuat</a>
+            <a href="index.html#footer-cta" class="block py-1.5 text-sm font-medium text-navy">İletişim</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="relative isolate min-h-[250px] overflow-hidden bg-navy-dark sm:min-h-[275px]">
+            <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&amp;fit=crop&amp;w=1920&amp;q=85"
+                 alt="Modern çalışma ortamı"
+                 class="absolute inset-0 h-full w-full object-cover object-center">
+            <div class="hero-shade absolute inset-0"></div>
+            <div class="relative mx-auto flex min-h-[250px] max-w-[1200px] items-center px-6 py-8 sm:min-h-[275px] sm:px-8 lg:px-10">
+                <div class="max-w-[610px]">
+                    <nav aria-label="Breadcrumb" class="mb-4 flex items-center gap-2 text-[12.5px] font-medium sm:text-[13px]">
+                        <a href="index.html" class="text-slate-300 transition-colors hover:text-teal-accent">Ana Sayfa</a>
+                        <span class="text-slate-400" aria-hidden="true">&rsaquo;</span>
+                        <a href="index.html" class="text-slate-300 transition-colors hover:text-teal-accent">Kurumsal</a>
+                        <span class="text-slate-400" aria-hidden="true">&rsaquo;</span>
+                        <span aria-current="page" class="font-semibold text-teal-accent">Çalışma Modelimiz</span>
+                    </nav>
+                    <h1 class="font-heading text-[34px] font-extrabold leading-tight tracking-tight text-white sm:text-[42px] lg:text-[46px]">Çalışma Modelimiz</h1>
+                    <div class="mb-3 mt-2.5 h-1 w-16 rounded-full bg-teal-accent"></div>
+                    <p class="max-w-[500px] text-[14.5px] leading-relaxed text-slate-200 sm:text-base">
+                        Planlı, ölçülebilir ve sonuç odaklı bir danışmanlık süreciyle, işletmenize kalıcı değer sağlıyoruz.
+                    </p>
+                </div>
+
+                <div aria-hidden="true" class="absolute right-[5%] top-1/2 hidden -translate-y-1/2 items-end gap-2 sm:flex lg:right-[10%]">
+                    <div class="grid h-[82px] w-[82px] place-items-center rounded-lg border border-white/60 bg-gradient-to-br from-[#fff7e8] to-[#c9d3d5] text-[#0b3b52] shadow-xl sm:h-[96px] sm:w-[96px]">
+                        <svg class="h-12 w-12 sm:h-14 sm:w-14" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="21" cy="27" r="13"/><circle cx="21" cy="27" r="7"/><circle cx="21" cy="27" r="1.5" fill="currentColor"/>
+                            <path d="m25 23 14-14m-9 0h9v9"/>
+                        </svg>
+                    </div>
+                    <div class="mb-0 grid gap-2">
+                        <div class="grid h-[72px] w-[72px] place-items-center rounded-lg border border-white/60 bg-gradient-to-br from-[#fff7e8] to-[#c9d3d5] text-[#0b3b52] shadow-xl sm:h-[82px] sm:w-[82px]">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 7h10l2 5 5 2v10l-5 2-2 5H19l-2-5-5-2V14l5-2z"/><circle cx="24" cy="19" r="5"/>
+                            </svg>
+                        </div>
+                        <div class="grid h-[72px] w-[72px] place-items-center rounded-lg border border-white/60 bg-gradient-to-br from-[#fff7e8] to-[#c9d3d5] text-[#0b3b52] shadow-xl sm:h-[82px] sm:w-[82px]">
+                            <svg class="h-10 w-10" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 39V26h8v13M20 39V18h8v21M32 39V8h8v31M5 41h38"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white py-10 sm:py-12">
+            <div class="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-10">
+                <div class="mb-9 text-center sm:mb-10">
+                    <h2 class="font-heading text-[24px] font-extrabold tracking-tight text-navy sm:text-[30px]">Danışmanlık Sürecimiz Nasıl İşliyor?</h2>
+                    <div class="title-underline"></div>
+                    <p class="mx-auto mt-3 max-w-[720px] text-[13.5px] leading-relaxed text-slate-700 sm:text-[14.5px]">
+                        Her işletmenin dinamiği ve ihtiyacı farklıdır. Bu nedenle, standart çözümler yerine,
+                        işletmenize özel, adım adım ilerleyen bir çalışma modeli uyguluyoruz.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+                    <article class="relative flex flex-col items-center rounded-2xl border border-slate-200/80 bg-[#f7fafb] px-4 pb-4 pt-5 text-center shadow-card">
+                        <span class="absolute -top-3 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#0da99f] to-[#087d8d] font-heading text-sm font-extrabold text-white shadow-md">1</span>
+                        <svg class="mb-2 h-12 w-12 text-[#087f83]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M9 13h18a8 8 0 0 1 0 16h-5l-8 6v-6h-5a8 8 0 0 1 0-16Z"/>
+                            <path d="M27 18h5a8 8 0 0 1 0 16h-2"/>
+                        </svg>
+                        <h3 class="font-heading text-[15px] font-extrabold leading-tight text-navy">Ön Görüşme ve<br>İhtiyaç Analizi</h3>
+                        <p class="mt-2 text-[12.5px] leading-[1.45] text-slate-700">İşletmenizin hedeflerini, beklentilerini ve mevcut durumunu birlikte değerlendiririz.</p>
+                    </article>
+
+                    <article class="relative flex flex-col items-center rounded-2xl border border-slate-200/80 bg-[#f7fafb] px-4 pb-4 pt-5 text-center shadow-card">
+                        <span class="absolute -top-3 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#0da99f] to-[#087d8d] font-heading text-sm font-extrabold text-white shadow-md">2</span>
+                        <svg class="mb-2 h-12 w-12 text-[#087f83]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M8 39h33"/><path d="M12 34V24h7v10M23 34V17h7v17M34 34V9h7v25"/>
+                            <path d="m11 18 9-7 7 3 12-8m-7 0h7v7"/>
+                        </svg>
+                        <h3 class="font-heading text-[15px] font-extrabold leading-tight text-navy">Mevcut Durum<br>Değerlendirmesi</h3>
+                        <p class="mt-2 text-[12.5px] leading-[1.45] text-slate-700">İK, yönetim ve ilgili süreçlerinizi analiz eder; güçlü yönleri ve gelişim alanlarını belirleriz.</p>
+                    </article>
+
+                    <article class="relative flex flex-col items-center rounded-2xl border border-slate-200/80 bg-[#f7fafb] px-4 pb-4 pt-5 text-center shadow-card">
+                        <span class="absolute -top-3 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#0da99f] to-[#087d8d] font-heading text-sm font-extrabold text-white shadow-md">3</span>
+                        <svg class="mb-2 h-12 w-12 text-[#087f83]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="10" y="10" width="28" height="33" rx="3"/><path d="M19 10V7h10v3M17 21h14M17 28h14M17 35h9"/>
+                            <path d="m19 6 2 2 4-4"/>
+                        </svg>
+                        <h3 class="font-heading text-[15px] font-extrabold leading-tight text-navy">Çözüm ve<br>Aksiyon Planı</h3>
+                        <p class="mt-2 text-[12.5px] leading-[1.45] text-slate-700">Analiz sonuçlarına göre önceliklendirilmiş, uygulanabilir ve ölçülebilir bir yol haritası oluştururuz.</p>
+                    </article>
+
+                    <article class="relative flex flex-col items-center rounded-2xl border border-slate-200/80 bg-[#f7fafb] px-4 pb-4 pt-5 text-center shadow-card">
+                        <span class="absolute -top-3 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#0da99f] to-[#087d8d] font-heading text-sm font-extrabold text-white shadow-md">4</span>
+                        <svg class="mb-2 h-12 w-12 text-[#087f83]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m20 5-1 5a15 15 0 0 0-4 2l-5-2-4 7 4 3v5l-4 3 4 7 5-2a15 15 0 0 0 4 2l1 5h8l1-5a15 15 0 0 0 4-2l5 2 4-7-4-3v-5l4-3-4-7-5 2a15 15 0 0 0-4-2l-1-5z"/>
+                            <circle cx="24" cy="22" r="6"/>
+                        </svg>
+                        <h3 class="font-heading text-[15px] font-extrabold leading-tight text-navy">Uygulama ve<br>Süreç Yönetimi</h3>
+                        <p class="mt-2 text-[12.5px] leading-[1.45] text-slate-700">Belirlenen aksiyonları birlikte hayata geçirir, süreçleri yapılandırır ve uygulamayı destekleriz.</p>
+                    </article>
+
+                    <article class="relative flex flex-col items-center rounded-2xl border border-slate-200/80 bg-[#f7fafb] px-4 pb-4 pt-5 text-center shadow-card sm:col-span-2 lg:col-span-1">
+                        <span class="absolute -top-3 grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-[#0da99f] to-[#087d8d] font-heading text-sm font-extrabold text-white shadow-md">5</span>
+                        <svg class="mb-2 h-12 w-12 text-[#087f83]" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M7 39h35M11 35V25h7v10M23 35V18h7v17M35 35V9h7v26"/>
+                            <path d="m9 18 12-7 8 3L41 6m-7 0h7v7"/>
+                        </svg>
+                        <h3 class="font-heading text-[15px] font-extrabold leading-tight text-navy">Raporlama ve<br>Gelişimin Takibi</h3>
+                        <p class="mt-2 text-[12.5px] leading-[1.45] text-slate-700">Elde edilen sonuçları ölçer, düzenli raporlarla gelişimi izler ve sürdürülebilirliği sağlarız.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative overflow-hidden bg-[#062941] py-10 sm:py-12">
+            <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_15%_50%,rgba(75,145,158,0.42),transparent_35%),linear-gradient(110deg,#0b3045,#062941_58%,#08243a)]"></div>
+            <div class="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-7 px-6 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:px-10">
+                <div class="flex justify-center lg:col-span-3 lg:justify-start">
+                    <svg class="h-[180px] w-[220px] drop-shadow-2xl sm:h-[205px] sm:w-[245px]" viewBox="0 0 260 210" role="img" aria-label="Yön gösteren pusula">
+                        <defs>
+                            <radialGradient id="compass-face" cx="40%" cy="35%">
+                                <stop offset="0" stop-color="#285766"/>
+                                <stop offset=".72" stop-color="#102f40"/>
+                                <stop offset="1" stop-color="#071d2a"/>
+                            </radialGradient>
+                            <linearGradient id="compass-rim" x1="0" y1="0" x2="1" y2="1">
+                                <stop stop-color="#f8e6c6"/>
+                                <stop offset=".48" stop-color="#a87845"/>
+                                <stop offset=".7" stop-color="#f4d7a4"/>
+                                <stop offset="1" stop-color="#704b30"/>
+                            </linearGradient>
+                        </defs>
+                        <ellipse cx="130" cy="184" rx="92" ry="12" fill="#001522" opacity=".55"/>
+                        <g transform="rotate(-13 130 105)">
+                            <circle cx="130" cy="105" r="79" fill="url(#compass-rim)" stroke="#f7e5c4" stroke-width="3"/>
+                            <circle cx="130" cy="105" r="69" fill="url(#compass-face)" stroke="#061923" stroke-width="4"/>
+                            <circle cx="130" cy="105" r="56" fill="none" stroke="#91b9bc" stroke-opacity=".5" stroke-width="1.5"/>
+                            <path d="m130 54 8 42-8 9-8-9z" fill="#eaf3ed"/>
+                            <path d="m130 156-8-42 8-9 8 9z" fill="#12d7cf"/>
+                            <path d="m130 54 8 42-8 9z" fill="#b3c9c4"/>
+                            <path d="m130 156-8-42 8-9z" fill="#00aeb6"/>
+                            <circle cx="130" cy="105" r="5" fill="#f3ddb7" stroke="#081d2c" stroke-width="2"/>
+                            <path d="M130 42v8m0 110v8M67 105h8m110 0h8M85 60l6 6m78 78 6 6m0-90-6 6m-78 78-6 6" stroke="#e5d7bd" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="lg:col-span-3">
+                    <div class="flex items-start gap-4">
+                        <span class="mt-1 h-[76px] w-1.5 shrink-0 rounded-full bg-teal-accent"></span>
+                        <div>
+                            <h2 class="font-heading text-[23px] font-extrabold leading-tight tracking-tight text-white sm:text-[27px]">Bu Model<br>Size Ne Sağlar?</h2>
+                            <p class="mt-3 max-w-[250px] text-[13.5px] leading-relaxed text-slate-200">
+                                Süreçlerinizi sadece iyileştirmekle kalmaz, uzun vadeli ve sürdürülebilir bir yönetim yapısı kurmanıza destek oluruz.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="space-y-2 lg:col-span-6">
+                    <li class="flex min-h-[42px] items-center gap-3 rounded-xl bg-white px-4 py-2 text-[12.5px] font-semibold text-navy shadow-md sm:text-[13px]">
+                        <svg class="h-7 w-7 shrink-0 text-[#078f91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="13" r="8"/><circle cx="10" cy="13" r="4"/><path d="m13 10 8-8m-5 0h5v5"/></svg>
+                        Net hedefler ve ölçülebilir sonuçlar
+                    </li>
+                    <li class="flex min-h-[42px] items-center gap-3 rounded-xl bg-white px-4 py-2 text-[12.5px] font-semibold text-navy shadow-md sm:text-[13px]">
+                        <svg class="h-7 w-7 shrink-0 text-[#078f91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>
+                        Daha verimli ve organize süreçler
+                    </li>
+                    <li class="flex min-h-[42px] items-center gap-3 rounded-xl bg-white px-4 py-2 text-[12.5px] font-semibold text-navy shadow-md sm:text-[13px]">
+                        <svg class="h-7 w-7 shrink-0 text-[#078f91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M17 11a3 3 0 1 0 0-6m1 9a5 5 0 0 1 3 5v1"/></svg>
+                        Güçlü, bağlı ve gelişen ekipler
+                    </li>
+                    <li class="flex min-h-[42px] items-center gap-3 rounded-xl bg-white px-4 py-2 text-[12.5px] font-semibold text-navy shadow-md sm:text-[13px]">
+                        <svg class="h-7 w-7 shrink-0 text-[#078f91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                        Mevzuata uyumlu, güvenli ve sürdürülebilir yapı
+                    </li>
+                    <li class="flex min-h-[42px] items-center gap-3 rounded-xl bg-white px-4 py-2 text-[12.5px] font-semibold text-navy shadow-md sm:text-[13px]">
+                        <svg class="h-7 w-7 shrink-0 text-[#078f91]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 18v-6h4v6m2 0V8h4v10m2 0V4h4v14M4 9l6-4 4 2 6-5m-4 0h4v4"/></svg>
+                        Rekabet gücünü artıran kurumsal gelişim
+                    </li>
+                </ul>
+            </div>
+            <svg class="absolute bottom-0 left-0 h-[28px] w-full sm:h-[38px]" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 15C380 65 980 55 1440 5v55H0Z" fill="#20e3c2" opacity=".85"/>
+                <path d="M0 28c440 42 1050 20 1440-10v42H0Z" fill="#081d2c"/>
+            </svg>
+        </section>
+    </main>
+
+    <footer id="footer-cta" class="footer-cta-bg border-t border-navy-light/40 py-11 sm:py-14">
+        <div class="relative z-10 mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-8 px-4 sm:px-6 lg:flex-row lg:items-center lg:px-8">
+            <div class="flex items-stretch gap-4 sm:gap-5">
+                <span class="w-1.5 shrink-0 rounded-full bg-teal-accent"></span>
+                <div>
+                    <h2 class="font-heading text-[22px] font-extrabold leading-tight tracking-tight text-white sm:text-[26px]">İşletmenizin Geleceğini Birlikte Şekillendirelim</h2>
+                    <p class="mt-2 text-[14px] leading-relaxed text-slate-300 sm:text-[15px]">İhtiyaçlarınızı birlikte değerlendirelim, size özel çözüm ve teklifimizi sunalım.</p>
+                </div>
+            </div>
+            <div class="flex w-full min-w-[270px] flex-col gap-3 sm:w-auto">
+                <button type="button" onclick="openModal('Ücretsiz Ön Görüşme Talebi')" class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-white/60 bg-white/5 px-6 py-3 text-[13.5px] font-semibold text-white transition-all hover:bg-white/15">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>
+                    </svg>
+                    <span>Ücretsiz Ön Görüşme Talep Et</span>
+                </button>
+                <button type="button" onclick="openModal('Danışmanlık Teklifi Al')" class="inline-flex w-full items-center justify-center gap-2.5 rounded-xl bg-teal-accent px-6 py-3 text-[14px] font-bold text-navy shadow-btn-teal transition-all hover:-translate-y-0.5 hover:bg-teal-hover">
+                    <span>Danışmanlık Teklifi Al</span>
+                    <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0-7 7m7-7H3"/></svg>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <div id="action-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-navy-dark/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="w-full max-w-md rounded-2xl border border-slate-100 bg-white p-6 shadow-2xl sm:p-7">
+            <div class="mb-2 flex items-center justify-between gap-4">
+                <h2 id="modal-title" class="font-heading text-xl font-extrabold text-navy">Danışmanlık Teklifi Al</h2>
+                <button type="button" onclick="closeModal()" aria-label="Kapat" class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-slate-100 text-navy hover:bg-slate-200">×</button>
+            </div>
+            <p class="text-xs text-slate-500">Bilgilerinizi bırakın, uzman danışmanlarımız sizinle iletişime geçsin.</p>
+            <form id="modal-form" class="mt-5 space-y-3.5">
+                <label class="block text-xs font-semibold text-navy">Adınız Soyadınız *
+                    <input type="text" name="name" required autocomplete="name" class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-teal-accent">
+                </label>
+                <label class="block text-xs font-semibold text-navy">Şirket Adı *
+                    <input type="text" name="company" required autocomplete="organization" class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-teal-accent">
+                </label>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <label class="block text-xs font-semibold text-navy">E-posta *
+                        <input type="email" name="email" required autocomplete="email" class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-teal-accent">
+                    </label>
+                    <label class="block text-xs font-semibold text-navy">Telefon *
+                        <input type="tel" name="phone" required autocomplete="tel" class="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none focus:border-teal-accent">
+                    </label>
+                </div>
+                <button type="submit" class="w-full rounded-xl bg-teal-accent py-3 text-sm font-bold text-navy shadow-btn-teal hover:bg-teal-hover">Talebi Gönder</button>
+            </form>
+            <p id="modal-success" class="mt-5 hidden rounded-xl bg-teal-soft p-4 text-sm font-semibold text-navy" role="status">Teşekkürler. Talebiniz alındı.</p>
+        </div>
+    </div>
+
+    <script>
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isExpanded = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isExpanded));
+            mobileMenu.classList.toggle('hidden', isExpanded);
+        });
+        mobileMenu.addEventListener('click', (event) => {
+            if (event.target.closest('a')) {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        const actionModal = document.getElementById('action-modal');
+        function openModal(title) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-form').classList.remove('hidden');
+            document.getElementById('modal-success').classList.add('hidden');
+            actionModal.classList.remove('hidden');
+            actionModal.classList.add('flex');
+        }
+        function closeModal() {
+            actionModal.classList.add('hidden');
+            actionModal.classList.remove('flex');
+        }
+        actionModal.addEventListener('click', (event) => {
+            if (event.target === actionModal) closeModal();
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !actionModal.classList.contains('hidden')) closeModal();
+        });
+        document.getElementById('modal-form').addEventListener('submit', (event) => {
+            event.preventDefault();
+            document.getElementById('modal-form').classList.add('hidden');
+            document.getElementById('modal-success').classList.remove('hidden');
+        });
+    </script>
+    <script src="cms-client.js"></script>
+</body>
+</html>
